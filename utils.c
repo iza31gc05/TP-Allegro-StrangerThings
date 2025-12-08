@@ -763,16 +763,21 @@ void iniciarCombate(Combate *c, Jogador *p, int rodada){
   for(int i = 0; i < MAXInimigos; i++){
     c->inimigos[i].escudo = 0;
   }
-
-  for(int i = 0; i < MAXInimigos; i++){
-    c->inimigos[i].jogadaInimigo = randInt(1, 2);
-  }
+  
+  criarInimigos(c);
+  int i = 0;
+  if(rodada < 12){
+    for(i = 0; i < MAXInimigos; i++){
+        if(c->inimigos[i].tipo == Fraco) c->inimigos[i].jogadaInimigo = randInt(1, 2);
+        if(c->inimigos[i].tipo == Forte) c->inimigos[i].jogadaInimigo = randInt(2, 3);
+    } 
+  }else {c->inimigos[i].jogadaInimigo = randInt(1, 4);}
   
   //Mudando os estados
   if(rodada == 1) {c->jogoEstado = EstadoInicio;} 
   else {c->jogoEstado = EstadoJogando;}
   
-  criarInimigos(c);
+ 
 }
 
 //! Função de verificar Mao do Jogador
